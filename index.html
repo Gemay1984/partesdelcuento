@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Elementos del Cuento - Recurso Educativo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-active {
+            border-color: #7c3aed;
+            color: #7c3aed;
+            font-weight: 600;
+        }
+        .dark .tab-active {
+            border-color: #a78bfa;
+            color: #a78bfa;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 transition-colors duration-200 dark:bg-slate-900 dark:text-slate-100 flex flex-col min-h-screen">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl" aria-hidden="true">📖</span>
+                <div>
+                    <h1 class="font-extrabold text-xl md:text-2xl text-slate-900 dark:text-white leading-tight">
+                        Los Elementos del Cuento
+                    </h1>
+                    <p class="text-xs text-brand-600 dark:text-brand-400 font-medium">Grado 8º - Español y Literatura</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <!-- Dark Mode Toggle Button -->
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:ring-2 hover:ring-brand-500 transition-all focus:outline-none" aria-label="Cambiar tema claro/oscuro">
+                    <svg id="sunIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464a1 1 0 10-1.414 1.414l.707.707a1 1 0 001.414-1.414l-.707-.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"></path></svg>
+                    <svg id="moonIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                </button>
+                <span class="hidden md:inline-block text-sm font-semibold text-slate-500 dark:text-slate-400 border-l border-slate-300 dark:border-slate-700 pl-4">
+                    Prof. Gemay Andrés Sánchez
+                </span>
+            </div>
+        </div>
+
+        <!-- Quick Tabs Navigation -->
+        <nav class="max-w-6xl mx-auto px-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex space-x-8 text-sm md:text-base overflow-x-auto whitespace-nowrap py-1">
+                <button onclick="scrollToSection('teoria')" class="tab-btn py-3 border-b-2 border-transparent hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                    📖 1. Teoría Literaria
+                </button>
+                <button onclick="scrollToSection('video')" class="tab-btn py-3 border-b-2 border-transparent hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+                    🎥 2. Video Explicativo
+                </button>
+                <button onclick="scrollToSection('quiz')" class="tab-btn py-3 border-b-2 border-transparent hover:text-brand-600 dark:hover:text-brand-400 transition-colors font-medium">
+                    📝 3. Quiz Interactivo
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8 space-y-16">
+
+        <!-- Banner de Bienvenida -->
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-brand-600 to-indigo-700 text-white p-8 md:p-12 shadow-xl shadow-brand-500/10">
+            <div class="absolute inset-0 bg-grid-white\/10 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0))]"></div>
+            <div class="relative z-10 max-w-3xl">
+                <span class="inline-block px-3 py-1 bg-brand-500/30 text-brand-200 text-xs font-bold tracking-widest uppercase rounded-full mb-4">
+                    Recurso Educativo Digital
+                </span>
+                <h2 class="text-3xl md:text-5xl font-black mb-4 leading-tight">
+                    Domina el arte de la narrativa literaria
+                </h2>
+                <p class="text-lg md:text-xl text-brand-100 font-light mb-6">
+                    Aprende los cimientos estructurales de todo cuento, explora el material didáctico audiovisual y ponte a prueba con nuestro desafío interactivo de aprendizaje.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="scrollToSection('teoria')" class="bg-white text-brand-700 font-bold px-6 py-3 rounded-xl hover:bg-brand-50 transition shadow-md">
+                        Comenzar Lectura
+                    </button>
+                    <button onclick="scrollToSection('quiz')" class="bg-brand-500/40 hover:bg-brand-500/60 text-white border border-brand-300/30 font-bold px-6 py-3 rounded-xl transition">
+                        Ir al Quiz ⚡
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN DE TEORÍA -->
+        <section id="teoria" class="space-y-8 scroll-mt-28">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div class="flex items-center space-x-3 mb-2">
+                    <span class="text-3xl">📖</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">
+                        Los Cinco Elementos Fundamentales del Cuento
+                    </h3>
+                </div>
+                <p class="text-slate-500 dark:text-slate-400 md:text-lg">
+                    Un cuento es una narración breve creada por uno o varios autores, basada en hechos reales o ficticios. Su trama se desarrolla a través de un grupo reducido de personajes y cuenta con los siguientes componentes esenciales:
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tarjeta 1: Argumento -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold text-xl mb-4">
+                            🧩
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">1. El Argumento (Trama)</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Es la secuencia ordenada de acciones o acontecimientos que ocurren a lo largo del relato. Se estructura de forma tradicional en tres momentos indispensables:
+                        </p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 mt-3 space-y-1 pl-4 list-disc">
+                            <li><strong>Inicio o Planteamiento:</strong> Presentación del universo del relato y personajes.</li>
+                            <li><strong>Nudo o Clímax:</strong> Surgimiento y máxima tensión del conflicto central.</li>
+                            <li><strong>Desenlace:</strong> Resolución de las problemáticas y cierre del relato.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Personajes -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-xl mb-4">
+                            👥
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">2. Los Personajes</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Son los seres reales, fantásticos o personificados que experimentan los eventos y llevan a cabo el hilo narrativo. Según su jerarquía e impacto se clasifican en:
+                        </p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 mt-3 space-y-1 pl-4 list-disc">
+                            <li><strong>Protagonistas:</strong> Aquellos sobre quienes recae todo el peso del relato.</li>
+                            <li><strong>Antagonistas:</strong> Representan la fuerza opuesta que genera el conflicto.</li>
+                            <li><strong>Secundarios:</strong> Acompañan, complementan o facilitan las acciones primarias.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Narrador -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xl mb-4">
+                            🗣️
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">3. El Narrador</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Es la voz ficticia creada por el autor encargada de relatar los acontecimientos. No debe confundirse con el escritor real. Se presenta habitualmente como:
+                        </p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 mt-3 space-y-1 pl-4 list-disc">
+                            <li><strong>Omnisciente (3ª Persona):</strong> Sabe todo sobre los sucesos, sentimientos e intenciones.</li>
+                            <li><strong>Protagonista (1ª Persona):</strong> Cuenta su propia vivencia o experiencia.</li>
+                            <li><strong>Testigo (1ª o 3ª Persona):</strong> Narra sólo lo que observa de manera externa.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Tiempo -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold text-xl mb-4">
+                            ⏳
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">4. El Tiempo</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Determina la época histórica donde se sitúa la narración (siglo XIX, época prehistórica, era espacial), así como la duración interna de los hechos narrados (un día, meses, años) y el ritmo en que ocurren:
+                        </p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 mt-3 space-y-1 pl-4 list-disc">
+                            <li><strong>Lineal o Cronológico:</strong> Sigue el paso natural del reloj (pasado-presente-futuro).</li>
+                            <li><strong>Anacrónico:</strong> Sufre saltos temporales (flashbacks hacia el pasado, anticipaciones del futuro).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 5: Espacio -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-100 dark:border-slate-800 hover:shadow-lg transition-all flex flex-col justify-between md:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center font-bold text-xl mb-4">
+                            🗺️
+                        </div>
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">5. El Espacio (Ambiente)</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Es el escenario o entorno donde interactúan los personajes y suceden los hechos. Posee dimensiones sumamente influyentes en la narrativa:
+                        </p>
+                        <ul class="text-xs text-slate-500 dark:text-slate-400 mt-3 space-y-1 pl-4 list-disc">
+                            <li><strong>Físico:</strong> Geografía o estructura tangible (un castillo, un bosque oscuro).</li>
+                            <li><strong>Psicológico:</strong> Clima emocional dominante (temor, angustia, júbilo).</li>
+                            <li><strong>Social:</strong> Contexto económico, moral, histórico o cultural.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE VIDEO EDUCATIVO -->
+        <section id="video" class="space-y-8 scroll-mt-28">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div class="flex items-center space-x-3 mb-2">
+                    <span class="text-3xl">🎥</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">
+                        Material de Apoyo: Video Educativo
+                    </h3>
+                </div>
+                <p class="text-slate-500 dark:text-slate-400 md:text-lg">
+                    A continuación, te presentamos un video explicativo sobre la estructura y elementos esenciales de la narrativa. Míralo atentamente antes de realizar tu autoevaluación interactiva.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                <!-- Video Container -->
+                <div class="lg:col-span-2 bg-slate-900 rounded-3xl overflow-hidden shadow-xl border border-slate-800">
+                    <div class="relative w-full aspect-video">
+                        <iframe 
+                            class="absolute top-0 left-0 w-full h-full"
+                            src="https://www.youtube.com/embed/uLnBJMqcXOI" 
+                            title="El Cuento y sus partes | Aula chachi" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Buscador de apoyo / Enlaces rápidos -->
+                <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 shadow-md space-y-4">
+                    <span class="inline-block px-2 py-1 bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 text-xs font-semibold rounded-md">
+                        ¿No puedes visualizar el video?
+                    </span>
+                    <h4 class="text-lg font-bold text-slate-900 dark:text-white">Explora en YouTube directamente</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-300">
+                        Si el reproductor integrado no carga debido a restricciones de tu red o navegador, puedes usar los siguientes recursos alternos:
+                    </p>
+                    <div class="space-y-2">
+                        <a href="http://www.youtube.com/watch?v=uLnBJMqcXOI" target="_blank" class="flex items-center space-x-2 text-brand-600 hover:text-brand-700 dark:text-brand-400 text-sm font-semibold transition">
+                            <span>🔗 Enlace Directo al Video en YouTube</span>
+                        </a>
+                        <a href="https://www.youtube.com/results?search_query=elementos+del+cuento+para+grado+8" target="_blank" class="flex items-center space-x-2 text-brand-600 hover:text-brand-700 dark:text-brand-400 text-sm font-semibold transition">
+                            <span>🔍 Buscar "Elementos del cuento para grado 8"</span>
+                        </a>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 dark:border-slate-700">
+                        <label for="searchInput" class="block text-xs font-medium text-slate-500 mb-1">Buscar tema personalizado:</label>
+                        <div class="flex gap-2">
+                            <input id="searchInput" type="text" value="Los elementos del cuento explicacion" class="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm rounded-lg p-2 flex-grow focus:outline-none focus:ring-2 focus:ring-brand-500 dark:text-white">
+                            <button onclick="buscarEnYoutube()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs py-2 px-3 rounded-lg transition">
+                                Buscar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE QUIZ INTERACTIVO -->
+        <section id="quiz" class="space-y-8 scroll-mt-28">
+            <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div class="flex items-center space-x-3 mb-2">
+                    <span class="text-3xl">📝</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">
+                        Quiz de Autoevaluación
+                    </h3>
+                </div>
+                <p class="text-slate-500 dark:text-slate-400 md:text-lg">
+                    Responde este cuestionario interactivo de 5 preguntas sobre los elementos narratológicos. Al finalizar, recibirás de inmediato tu puntaje, una calificación conceptual y la justificación pedagógica de cada respuesta.
+                </p>
+            </div>
+
+            <!-- Quiz Layout Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Columna Izquierda / Panel de Preguntas -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Progress Bar -->
+                    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm border border-slate-100 dark:border-slate-800">
+                        <div class="flex justify-between items-center text-xs font-bold text-slate-500 mb-2">
+                            <span id="progressText">PREGUNTA 1 DE 5</span>
+                            <span id="percentText" class="text-brand-600 dark:text-brand-400">20% COMPLETADO</span>
+                        </div>
+                        <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden">
+                            <div id="progressBar" class="bg-brand-600 dark:bg-brand-400 h-2.5 transition-all duration-300" style="width: 20%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Question Card Container -->
+                    <div id="quizContainer" class="bg-white dark:bg-slate-800 rounded-2xl p-6 md:p-8 shadow-md border border-slate-100 dark:border-slate-800 transition-all">
+                        <!-- Dynamic Question Header -->
+                        <div class="mb-6">
+                            <span id="questionTag" class="inline-block px-3 py-1 bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-bold rounded-full mb-3">
+                                Elemento Evaluado: Argumento
+                            </span>
+                            <h4 id="questionText" class="text-lg md:text-xl font-bold text-slate-950 dark:text-white leading-relaxed">
+                                Cargando pregunta...
+                            </h4>
+                        </div>
+
+                        <!-- Options Form -->
+                        <div id="optionsContainer" class="space-y-3">
+                            <!-- Options will be generated dynamically by JS -->
+                        </div>
+
+                        <!-- Card Footer / Actions -->
+                        <div class="flex justify-between items-center mt-8 pt-6 border-t border-slate-100 dark:border-slate-700/50">
+                            <button id="prevBtn" onclick="prevQuestion()" class="text-sm font-semibold text-slate-500 hover:text-slate-800 dark:hover:text-white px-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-700/30 transition disabled:opacity-40 disabled:pointer-events-none">
+                                ← Anterior
+                            </button>
+                            <button id="nextBtn" onclick="nextQuestion()" class="text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-lg transition shadow-md">
+                                Siguiente →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Resultados (Oculto inicialmente) -->
+                    <div id="resultsCard" class="hidden bg-white dark:bg-slate-800 rounded-2xl p-6 md:p-8 shadow-xl border border-slate-100 dark:border-slate-800 space-y-8 animate-fade-in">
+                        <div class="text-center space-y-4">
+                            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 text-3xl mb-2">
+                                🏆
+                            </div>
+                            <h4 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">Resultados de tu Evaluación</h4>
+                            <p class="text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                                Has completado el cuestionario sobre los elementos del cuento. Aquí tienes el reporte detallado del desempeño del estudiante.
+                            </p>
+                        </div>
+
+                        <!-- Score Stats -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                            <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                                <span class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Aciertos</span>
+                                <span id="statCorrect" class="text-2xl font-black text-emerald-600 dark:text-emerald-400">0/5</span>
+                            </div>
+                            <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                                <span class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Porcentaje</span>
+                                <span id="statPercent" class="text-2xl font-black text-brand-600 dark:text-brand-400">0%</span>
+                            </div>
+                            <div class="p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                                <span class="block text-xs text-slate-400 font-bold uppercase tracking-wider mb-1">Rendimiento</span>
+                                <span id="statRating" class="text-2xl font-black text-amber-600 dark:text-amber-400">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Box -->
+                        <div id="retroFeed" class="p-4 rounded-xl border flex gap-3">
+                            <div class="text-2xl" id="retroEmoji">💡</div>
+                            <div>
+                                <h5 class="font-bold text-slate-900 dark:text-white text-sm" id="retroTitle">Desempeño</h5>
+                                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1" id="retroText"></p>
+                            </div>
+                        </div>
+
+                        <!-- Detailed Review of Questions -->
+                        <div class="space-y-4">
+                            <h5 class="font-bold text-slate-900 dark:text-white border-b pb-2">Revisión Detallada de Preguntas:</h5>
+                            <div id="detailedReview" class="space-y-4"></div>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <div class="text-center pt-4">
+                            <button onclick="resetQuiz()" class="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-xl transition shadow">
+                                <span>🔄 Reintentar Quiz</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha / Cuadro de Honor e Instrucciones -->
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-slate-800/50 dark:to-slate-800/50 rounded-2xl p-6 border border-indigo-100/30 dark:border-slate-700 space-y-4 shadow-sm">
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span>📜</span> Instrucciones
+                        </h4>
+                        <ol class="text-sm text-slate-600 dark:text-slate-300 space-y-3 list-decimal pl-4">
+                            <li>Analiza minuciosamente cada pregunta propuesta.</li>
+                            <li>Selecciona la opción que consideres correcta entre las cuatro alternativas (A, B, C, D).</li>
+                            <li>Puedes regresar a las preguntas previas usando el botón "Anterior" en caso de duda.</li>
+                            <li>Al llegar a la última pregunta, pulsa "Finalizar" para ver tus resultados.</li>
+                        </ol>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 space-y-4 shadow-sm">
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span>👨‍🏫</span> Información del Recurso
+                        </h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Este recurso pedagógico digital interactivo ha sido desarrollado específicamente para el aprendizaje y consolidación de competencias conceptuales del área de Lengua Castellana, potenciando el análisis literario desde dispositivos digitales.
+                        </p>
+                        <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800">
+                            <span class="block text-[10px] font-bold text-brand-600 dark:text-brand-400 uppercase">Profesor a cargo</span>
+                            <span class="text-sm font-bold text-slate-800 dark:text-white">GEMAY ANDRES SANCHEZ VERA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer & Author Note -->
+    <footer class="mt-auto bg-slate-100 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 transition-colors duration-200">
+        <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-300">
+                    Recurso creado por el profesor GEMAY ANDRES SANCHEZ VERA
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    Diseño pedagógico y tecnológico de libre uso escolar. Todos los derechos reservados &copy; 2026.
+                </p>
+            </div>
+            <div class="text-xs text-slate-400">
+                Grado 8º - Estrategia digital de Español y Literatura
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Quiz Questions Data
+        const questions = [
+            {
+                tag: "El Argumento (Estructura)",
+                question: "¿A qué elemento del cuento se hace referencia cuando hablamos de la secuencia lógica u ordenada de acontecimientos que se resuelven a través del inicio, nudo y desenlace?",
+                options: [
+                    { id: "A", text: "Al espacio físico" },
+                    { id: "B", text: "Al argumento o trama" },
+                    { id: "C", text: "Al narrador testigo" },
+                    { id: "D", text: "Al tiempo atmosférico" }
+                ],
+                correct: "B",
+                explanation: "El argumento (también denominado trama) comprende toda la serie de hechos estructurados de inicio a fin que se relatan cronológicamente o mediante saltos temporales."
+            },
+            {
+                tag: "El Narrador",
+                question: "¿Cuál es el tipo de narrador que se caracteriza por poseer conocimiento absoluto sobre la historia, incluyendo las emociones, secretos y pensamientos de todos los personajes?",
+                options: [
+                    { id: "A", text: "Narrador Omnisciente" },
+                    { id: "B", text: "Narrador Protagonista" },
+                    { id: "C", text: "Narrador Testigo" },
+                    { id: "D", text: "Narrador Antagonista" }
+                ],
+                correct: "A",
+                explanation: "El narrador omnisciente tiene una perspectiva semejante a la de un Dios en la historia; conoce no solo los sucesos externos, sino también el mundo psicológico de cada personaje."
+            },
+            {
+                tag: "El Espacio",
+                question: "Si el desenlace de un cuento de misterio transcurre en el interior de un caserón gótico abandonado en medio de la neblina, ¿en cuál dimensión del Espacio se enfatiza primordialmente?",
+                options: [
+                    { id: "A", text: "Espacio Social" },
+                    { id: "B", text: "Espacio Físico" },
+                    { id: "C", text: "Espacio Estructural" },
+                    { id: "D", text: "Tiempo Histórico" }
+                ],
+                correct: "B",
+                explanation: "El espacio físico corresponde al lugar concreto, geográfico o arquitectónico (en este caso el caserón gótico) donde se desarrolla la acción narrada."
+            },
+            {
+                tag: "Los Personajes",
+                question: "Aquellos personajes que desempeñan una función de oposición directa al héroe o protagonista de la historia, saboteando sus objetivos, son denominados:",
+                options: [
+                    { id: "A", text: "Personajes de Fondo" },
+                    { id: "B", text: "Personajes Secundarios" },
+                    { id: "C", text: "Antagonistas" },
+                    { id: "D", text: "Narradores Externos" }
+                ],
+                correct: "C",
+                explanation: "Los antagonistas encarnan la oposición en el conflicto dramático, siendo esenciales para impulsar la tensión narrativa y retar al protagonista."
+            },
+            {
+                tag: "El Tiempo",
+                question: "Cuando un autor de cuentos altera la cronología del relato haciendo saltos constantes hacia el pasado de un personaje mediante recuerdos o flashbacks, estamos frente a un uso del tiempo de tipo:",
+                options: [
+                    { id: "A", text: "Cronológico o Lineal" },
+                    { id: "B", text: "Geográfico" },
+                    { id: "C", text: "Anacrónico o No Lineal" },
+                    { id: "D", text: "Estructural Neutro" }
+                ],
+                correct: "C",
+                explanation: "El tiempo anacrónico rompe el orden biológico o lógico de las agujas del reloj, introduciendo rupturas como retrospecciones (pasado) o anticipaciones (futuro)."
+            }
+        ];
+
+        // State variables
+        let currentQuestionIndex = 0;
+        let userAnswers = {}; // Store selections here as { questionIndex: optionId }
+
+        // DOM elements
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+        const searchInput = document.getElementById('searchInput');
+
+        // Theme management
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.remove('hidden');
+            moonIcon.classList.add('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            moonIcon.classList.remove('hidden');
+            sunIcon.classList.add('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+                moonIcon.classList.remove('hidden');
+                sunIcon.classList.add('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        });
+
+        // Search engine helper for alternative video
+        function buscarEnYoutube() {
+            const query = encodeURIComponent(searchInput.value);
+            window.open(`https://www.youtube.com/results?search_query=${query}`, '_blank');
+        }
+
+        // Smooth scroll implementation
+        function scrollToSection(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+                updateNavHighlight(id);
+            }
+        }
+
+        function updateNavHighlight(id) {
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(btn => {
+                if (btn.innerText.toLowerCase().includes(id)) {
+                    btn.classList.add('tab-active');
+                } else {
+                    btn.classList.remove('tab-active');
+                }
+            });
+        }
+
+        // Quiz Logic
+        function loadQuestion() {
+            // Check if end of quiz is reached
+            if (currentQuestionIndex >= questions.length) {
+                showResults();
+                return;
+            }
+
+            // Restore/show normal quiz UI in case results were showing
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('resultsCard').classList.add('hidden');
+
+            const currentQuestion = questions[currentQuestionIndex];
+            
+            // Update question tags & text
+            document.getElementById('questionTag').textContent = `Elemento Evaluado: ${currentQuestion.tag}`;
+            document.getElementById('questionText').textContent = currentQuestion.question;
+
+            // Update progress indicator
+            const displayIndex = currentQuestionIndex + 1;
+            const percentage = Math.round((displayIndex / questions.length) * 100);
+            document.getElementById('progressText').textContent = `PREGUNTA ${displayIndex} DE ${questions.length}`;
+            document.getElementById('percentText').textContent = `${percentage}% COMPLETADO`;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+
+            // Render options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            currentQuestion.options.forEach(opt => {
+                const isSelected = userAnswers[currentQuestionIndex] === opt.id;
+                
+                const optionBtn = document.createElement('button');
+                optionBtn.type = 'button';
+                optionBtn.className = `w-full text-left p-4 rounded-xl border-2 transition-all flex items-center justify-between group focus:outline-none focus:ring-2 focus:ring-brand-500 ${
+                    isSelected 
+                    ? 'border-brand-600 bg-brand-50/50 dark:bg-brand-900/20 dark:border-brand-400 text-brand-900 dark:text-brand-200' 
+                    : 'border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 bg-white dark:bg-slate-800'
+                }`;
+                optionBtn.onclick = () => selectOption(opt.id);
+
+                optionBtn.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="w-8 h-8 rounded-lg ${
+                            isSelected 
+                            ? 'bg-brand-600 text-white' 
+                            : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300'
+                        } flex items-center justify-center font-bold transition">
+                            ${opt.id}
+                        </span>
+                        <span class="text-sm md:text-base font-medium">${opt.text}</span>
+                    </div>
+                    <div class="w-5 h-5 rounded-full border-2 ${
+                        isSelected ? 'border-brand-600 bg-brand-600 flex items-center justify-center' : 'border-slate-300 dark:border-slate-600'
+                    } transition">
+                        ${isSelected ? '<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>' : ''}
+                    </div>
+                `;
+
+                optionsContainer.appendChild(optionBtn);
+            });
+
+            // Update Actions Buttons state
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            
+            const nextBtn = document.getElementById('nextBtn');
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.textContent = 'Finalizar Quiz';
+                nextBtn.className = 'text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-lg transition shadow-md';
+            } else {
+                nextBtn.textContent = 'Siguiente →';
+                nextBtn.className = 'text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-lg transition shadow-md';
+            }
+        }
+
+        function selectOption(optionId) {
+            userAnswers[currentQuestionIndex] = optionId;
+            loadQuestion(); // Reload to update button styling and tick indicator
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            // Validation: Make sure the user chose an option
+            if (!userAnswers[currentQuestionIndex]) {
+                // Inline custom warning box instead of alert()
+                showWarning("Por favor, selecciona una de las respuestas antes de continuar.");
+                return;
+            }
+
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showWarning(message) {
+            // Check if there's already an existing warning banner
+            let existingWarning = document.getElementById('quizWarning');
+            if (existingWarning) existingWarning.remove();
+
+            const warningDiv = document.createElement('div');
+            warningDiv.id = 'quizWarning';
+            warningDiv.className = 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-800 p-3 rounded-lg text-xs font-semibold mb-4 transition-all duration-300';
+            warningDiv.textContent = message;
+
+            const quizContainer = document.getElementById('quizContainer');
+            quizContainer.insertBefore(warningDiv, quizContainer.firstChild);
+
+            // Automatically remove after 4 seconds
+            setTimeout(() => {
+                if (warningDiv) warningDiv.remove();
+            }, 4000);
+        }
+
+        function calculateScore() {
+            let correctCount = 0;
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) {
+                    correctCount++;
+                }
+            });
+            return correctCount;
+        }
+
+        function showResults() {
+            document.getElementById('quizContainer').classList.add('hidden');
+            const resultsCard = document.getElementById('resultsCard');
+            resultsCard.classList.remove('hidden');
+
+            const score = calculateScore();
+            const percentage = (score / questions.length) * 100;
+
+            // Update stats indicators
+            document.getElementById('statCorrect').textContent = `${score}/${questions.length}`;
+            document.getElementById('statPercent').textContent = `${percentage}%`;
+
+            let rating = '';
+            let emoji = '';
+            let feedTitle = '';
+            let feedText = '';
+            let feedClass = '';
+
+            // Color styles according to score
+            if (percentage === 100) {
+                rating = 'Excelente';
+                emoji = '🏆';
+                feedTitle = '¡Desempeño Perfecto!';
+                feedText = 'Has comprendido a la perfección todos los elementos esenciales del cuento. Demuestras un alto rigor lector y dominio literario. ¡Sigue así!';
+                feedClass = 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-500/30 text-emerald-800 dark:text-emerald-200';
+                document.getElementById('statRating').className = 'text-2xl font-black text-emerald-600 dark:text-emerald-400';
+            } else if (percentage >= 80) {
+                rating = 'Sobresaliente';
+                emoji = '🌟';
+                feedTitle = '¡Gran Desempeño!';
+                feedText = 'Posees un excelente entendimiento conceptual sobre las estructuras y variables narrativas. Hubo pequeños descuidos pero dominas el tema ampliamente.';
+                feedClass = 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-400/20 text-emerald-700 dark:text-emerald-300';
+                document.getElementById('statRating').className = 'text-2xl font-black text-emerald-500';
+            } else if (percentage >= 60) {
+                rating = 'Aprobado';
+                emoji = '📈';
+                feedTitle = 'Nivel Básico';
+                feedText = 'Lograste aprobar la evaluación, pero te recomendamos repasar aquellos conceptos que erraste. Revisa nuevamente las tarjetas teóricas y el material de video.';
+                feedClass = 'bg-amber-50 dark:bg-amber-950/20 border-amber-300/20 text-amber-700 dark:text-amber-300';
+                document.getElementById('statRating').className = 'text-2xl font-black text-amber-500';
+            } else {
+                rating = 'Reprobado';
+                emoji = '📚';
+                feedTitle = 'Necesita Reforzar';
+                feedText = 'El nivel de acierto es inferior a lo esperado. Te sugerimos volver a leer la sección de teoría literaria, ver detalladamente el video y responder de nuevo.';
+                feedClass = 'bg-rose-50 dark:bg-rose-950/20 border-rose-300/20 text-rose-700 dark:text-rose-300';
+                document.getElementById('statRating').className = 'text-2xl font-black text-rose-500';
+            }
+
+            document.getElementById('statRating').textContent = rating;
+            document.getElementById('retroEmoji').textContent = emoji;
+            document.getElementById('retroTitle').textContent = feedTitle;
+            document.getElementById('retroText').textContent = feedText;
+            
+            // Set dynamic background to the review card
+            const retroFeed = document.getElementById('retroFeed');
+            retroFeed.className = `p-4 rounded-xl border ${feedClass} flex gap-3`;
+
+            // Build detailed question review list
+            const detailedReview = document.getElementById('detailedReview');
+            detailedReview.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const isCorrect = userAnswers[idx] === q.correct;
+                const userChoice = q.options.find(o => o.id === userAnswers[idx]);
+                const correctChoice = q.options.find(o => o.id === q.correct);
+
+                const qReview = document.createElement('div');
+                qReview.className = `p-4 rounded-xl border ${
+                    isCorrect 
+                    ? 'border-emerald-100 dark:border-emerald-950/50 bg-emerald-50/20 dark:bg-emerald-950/10' 
+                    : 'border-rose-100 dark:border-rose-950/50 bg-rose-50/20 dark:bg-rose-950/10'
+                } space-y-2`;
+
+                qReview.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+                            Pregunta ${idx + 1}: ${isCorrect ? '✅ Correcta' : '❌ Incorrecta'}
+                        </span>
+                        <span class="text-[10px] font-semibold bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 px-2.5 py-0.5 rounded-full">
+                            ${q.tag}
+                        </span>
+                    </div>
+                    <p class="text-sm font-bold text-slate-900 dark:text-white">${q.question}</p>
+                    <div class="text-xs space-y-1">
+                        <p class="${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}">
+                            <strong>Tu respuesta elegida:</strong> (${userChoice.id}) ${userChoice.text}
+                        </p>
+                        ${!isCorrect ? `
+                        <p class="text-emerald-700 dark:text-emerald-400 font-medium">
+                            <strong>Respuesta sugerida:</strong> (${correctChoice.id}) ${correctChoice.text}
+                        </p>
+                        ` : ''}
+                    </div>
+                    <div class="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 italic">
+                        <strong>Justificación pedagógica:</strong> ${q.explanation}
+                    </div>
+                `;
+                detailedReview.appendChild(qReview);
+            });
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = {};
+            loadQuestion();
+        }
+
+        // Initialize quiz on load
+        window.onload = function() {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
